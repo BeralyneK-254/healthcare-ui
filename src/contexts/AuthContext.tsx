@@ -40,6 +40,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   }, [])
 
   const login = async (email: string, password: string): Promise<void> => {
+    void password // mark as intentionally unused
     setIsLoading(true)
     try {
       // Mock authentication - replace with actual API call
@@ -65,6 +66,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
   }
 
   const register = async (name: string, email: string, password: string): Promise<void> => {
+    void password // mark as intentionally unused
     setIsLoading(true)
     try {
       // Mock registration - replace with actual API call

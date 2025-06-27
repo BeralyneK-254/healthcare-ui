@@ -50,7 +50,10 @@ const ScheduleCard: React.FC<ScheduleCardProps> = ({ schedule, onClockIn, onCloc
               View Progress
             </button>
             <button
-              onClick={() => onNavigate?.("clock-out", schedule.id)}
+              onClick={() => {
+                onClockOut?.(schedule.id) // <-- make use of the callback
+                onNavigate?.("clock-out", schedule.id)
+              }}
               className="flex-1 bg-teal-700 text-white py-2 px-4 rounded-lg hover:bg-teal-800 transition-colors text-sm font-medium"
             >
               Clock Out Now
