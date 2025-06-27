@@ -1,16 +1,17 @@
 "use client"
 
 import type React from "react"
-import { useParams, useNavigate } from "react-router-dom"
 import { ArrowLeft, Mail, Phone, Calendar, Clock } from "lucide-react"
 import Header from "../components/Layout/Header"
 import { mockSchedules } from "../data/mockData"
 
-const ScheduleDetails: React.FC = () => {
-  const { id } = useParams<{ id: string }>()
-  const navigate = useNavigate()
+interface ScheduleDetailsProps {
+  scheduleId: string
+  onNavigate: (page: "dashboard") => void
+}
 
-  const schedule = mockSchedules.find((s) => s.id === id)
+const ScheduleDetails: React.FC<ScheduleDetailsProps> = ({ scheduleId, onNavigate }) => {
+  const schedule = mockSchedules.find((s) => s.id === scheduleId)
 
   if (!schedule) {
     return (
@@ -20,7 +21,7 @@ const ScheduleDetails: React.FC = () => {
           <div className="text-center">
             <h1 className="text-2xl font-bold text-gray-900 mb-4">Schedule Not Found</h1>
             <button
-              onClick={() => navigate("/dashboard")}
+              onClick={() => onNavigate("dashboard")}
               className="bg-teal-700 text-white py-2 px-4 rounded-lg hover:bg-teal-800 transition-colors"
             >
               Back to Dashboard
@@ -39,7 +40,7 @@ const ScheduleDetails: React.FC = () => {
           console.log("Location:", position.coords)
           // In real app, verify location and proceed with clock-in
           alert("Clock-in successful! Location verified.")
-          navigate("/dashboard")
+          onNavigate("dashboard")
         },
         (error) => {
           console.error("Geolocation error:", error)
@@ -59,7 +60,7 @@ const ScheduleDetails: React.FC = () => {
         {/* Back Button and Title */}
         <div className="flex items-center space-x-4 mb-8">
           <button
-            onClick={() => navigate("/dashboard")}
+            onClick={() => onNavigate("dashboard")}
             className="flex items-center space-x-2 text-gray-600 hover:text-gray-800 transition-colors"
           >
             <ArrowLeft className="w-5 h-5" />

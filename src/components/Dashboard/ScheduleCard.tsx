@@ -3,17 +3,15 @@
 import type React from "react"
 import { Calendar, Clock, MapPin, MoreHorizontal } from "lucide-react"
 import type { Schedule } from "../../types"
-import { useNavigate } from "react-router-dom"
 
 interface ScheduleCardProps {
   schedule: Schedule
   onClockIn?: (scheduleId: string) => void
   onClockOut?: (scheduleId: string) => void
+  onNavigate?: (page: "schedule-details" | "clock-out", scheduleId: string) => void
 }
 
-const ScheduleCard: React.FC<ScheduleCardProps> = ({ schedule, onClockIn, onClockOut }) => {
-  const navigate = useNavigate()
-
+const ScheduleCard: React.FC<ScheduleCardProps> = ({ schedule, onClockIn, onClockOut, onNavigate }) => {
   const getStatusBadge = (status: Schedule["status"]) => {
     const baseClasses = "px-2 py-1 rounded text-xs font-medium"
 
@@ -46,13 +44,13 @@ const ScheduleCard: React.FC<ScheduleCardProps> = ({ schedule, onClockIn, onCloc
         return (
           <div className="flex space-x-2">
             <button
-              onClick={() => navigate(`/schedule/${schedule.id}`)}
+              onClick={() => onNavigate?.("schedule-details", schedule.id)}
               className="flex-1 bg-gray-100 text-gray-700 py-2 px-4 rounded-lg hover:bg-gray-200 transition-colors text-sm font-medium"
             >
               View Progress
             </button>
             <button
-              onClick={() => navigate(`/clock-out/${schedule.id}`)}
+              onClick={() => onNavigate?.("clock-out", schedule.id)}
               className="flex-1 bg-teal-700 text-white py-2 px-4 rounded-lg hover:bg-teal-800 transition-colors text-sm font-medium"
             >
               Clock Out Now
@@ -62,7 +60,7 @@ const ScheduleCard: React.FC<ScheduleCardProps> = ({ schedule, onClockIn, onCloc
       case "completed":
         return (
           <button
-            onClick={() => navigate(`/schedule/${schedule.id}`)}
+            onClick={() => onNavigate?.("schedule-details", schedule.id)}
             className="w-full bg-gray-100 text-gray-700 py-2 px-4 rounded-lg hover:bg-gray-200 transition-colors text-sm font-medium"
           >
             View Report

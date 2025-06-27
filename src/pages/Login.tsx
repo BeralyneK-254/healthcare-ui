@@ -2,15 +2,17 @@
 
 import type React from "react"
 import { useState } from "react"
-import { Link, useNavigate } from "react-router-dom"
 import { useAuth } from "../contexts/AuthContext"
 
-const Login: React.FC = () => {
+interface LoginProps {
+  onNavigate: (page: "login" | "register" | "dashboard") => void
+}
+
+const Login: React.FC<LoginProps> = ({ onNavigate }) => {
   const [email, setEmail] = useState("")
   const [password, setPassword] = useState("")
   const [error, setError] = useState("")
   const { login, isLoading } = useAuth()
-  const navigate = useNavigate()
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault()
@@ -18,7 +20,7 @@ const Login: React.FC = () => {
 
     try {
       await login(email, password)
-      navigate("/dashboard")
+      onNavigate("dashboard")
     } catch (err) {
       setError("Invalid email or password")
     }
@@ -94,9 +96,13 @@ const Login: React.FC = () => {
           <div className="text-center">
             <p className="text-sm text-gray-600">
               Don't have an account?{" "}
-              <Link to="/register" className="text-teal-600 hover:text-teal-500 font-medium">
+              <button
+                type="button"
+                onClick={() => onNavigate("register")}
+                className="text-teal-600 hover:text-teal-500 font-medium"
+              >
                 Sign up here
-              </Link>
+              </button>
             </p>
           </div>
         </form>

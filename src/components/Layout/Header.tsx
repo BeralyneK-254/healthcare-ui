@@ -5,13 +5,18 @@ import { useState } from "react"
 import { ChevronDown, LogOut } from "lucide-react"
 import { useAuth } from "../../contexts/AuthContext"
 
-const Header: React.FC = () => {
+interface HeaderProps {
+  onNavigate?: (page: "dashboard") => void
+}
+
+const Header: React.FC<HeaderProps> = ({ onNavigate }) => {
   const { user, logout } = useAuth()
   const [showDropdown, setShowDropdown] = useState(false)
 
   const handleSignOut = () => {
     logout()
     setShowDropdown(false)
+    onNavigate?.("dashboard")
   }
 
   return (

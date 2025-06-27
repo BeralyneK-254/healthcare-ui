@@ -2,17 +2,18 @@
 
 import type React from "react"
 import { useState } from "react"
-import { useParams, useNavigate } from "react-router-dom"
 import { ArrowLeft, Check, X } from "lucide-react"
 import Header from "../components/Layout/Header"
 import { mockSchedules } from "../data/mockData"
 import type { Task } from "../types"
 
-const ClockOut: React.FC = () => {
-  const { id } = useParams<{ id: string }>()
-  const navigate = useNavigate()
+interface ClockOutProps {
+  scheduleId: string
+  onNavigate: (page: "dashboard") => void
+}
 
-  const schedule = mockSchedules.find((s) => s.id === id)
+const ClockOut: React.FC<ClockOutProps> = ({ scheduleId, onNavigate }) => {
+  const schedule = mockSchedules.find((s) => s.id === scheduleId)
   const [tasks, setTasks] = useState<Task[]>(schedule?.tasks || [])
   const [reasons, setReasons] = useState<{ [key: string]: string }>({})
 
@@ -24,7 +25,7 @@ const ClockOut: React.FC = () => {
           <div className="text-center">
             <h1 className="text-2xl font-bold text-gray-900 mb-4">Schedule Not Found</h1>
             <button
-              onClick={() => navigate("/dashboard")}
+              onClick={() => onNavigate("dashboard")}
               className="bg-teal-700 text-white py-2 px-4 rounded-lg hover:bg-teal-800 transition-colors"
             >
               Back to Dashboard
@@ -46,12 +47,12 @@ const ClockOut: React.FC = () => {
   const handleClockOut = () => {
     // Mock clock-out process
     alert("Successfully clocked out!")
-    navigate("/dashboard")
+    onNavigate("dashboard")
   }
 
   const handleCancelClockIn = () => {
     if (confirm("Are you sure you want to cancel this clock-in?")) {
-      navigate("/dashboard")
+      onNavigate("dashboard")
     }
   }
 
@@ -63,7 +64,7 @@ const ClockOut: React.FC = () => {
         {/* Back Button and Title */}
         <div className="flex items-center space-x-4 mb-8">
           <button
-            onClick={() => navigate("/dashboard")}
+            onClick={() => onNavigate("dashboard")}
             className="flex items-center space-x-2 text-gray-600 hover:text-gray-800 transition-colors"
           >
             <ArrowLeft className="w-5 h-5" />

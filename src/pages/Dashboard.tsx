@@ -9,13 +9,15 @@ import Timer from "../components/Dashboard/Timer"
 import ScheduleCompletedModal from "../components/Modals/ScheduleCompletedModal"
 import { mockSchedules, mockStats } from "../data/mockData"
 import type { Schedule } from "../types"
-import { useNavigate } from "react-router-dom"
 
-const Dashboard: React.FC = () => {
+interface DashboardProps {
+  onNavigate: (page: "schedule-details" | "clock-out", scheduleId?: string) => void
+}
+
+const Dashboard: React.FC<DashboardProps> = ({ onNavigate }) => {
   const [schedules, setSchedules] = useState<Schedule[]>(mockSchedules)
   const [showCompletedModal, setShowCompletedModal] = useState(false)
   const [activeSchedule, setActiveSchedule] = useState<Schedule | null>(null)
-  const navigate = useNavigate()
 
   useEffect(() => {
     // Check if there's an active (in-progress) schedule
@@ -84,6 +86,7 @@ const Dashboard: React.FC = () => {
                 schedule={schedule}
                 onClockIn={handleClockIn}
                 onClockOut={handleClockOut}
+                onNavigate={onNavigate}
               />
             ))}
           </div>
